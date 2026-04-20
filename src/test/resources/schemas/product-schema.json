@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product Schema",
+  "description": "Schema for product data validation",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Product ID"
+    },
+    "name": {
+      "type": "string",
+      "description": "Product name",
+      "minLength": 1
+    },
+    "price": {
+      "type": "number",
+      "description": "Product price",
+      "minimum": 0
+    },
+    "category": {
+      "type": "string",
+      "description": "Product category",
+      "enum": ["Electronics", "Books", "Home", "Clothing"]
+    },
+    "inStock": {
+      "type": "boolean",
+      "description": "Product availability"
+    },
+    "description": {
+      "type": "string",
+      "description": "Product description"
+    },
+    "rating": {
+      "type": "number",
+      "description": "Product rating",
+      "minimum": 0,
+      "maximum": 5
+    }
+  },
+  "required": ["id", "name", "price", "category"],
+  "additionalProperties": false
+}

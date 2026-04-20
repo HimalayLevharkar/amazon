@@ -1,0 +1,103 @@
+# Selenium Grid Configuration File
+# This file configures Selenium Grid 4 for distributed test execution
+
+---
+version: '3'
+# Configuration for Selenium Grid 4
+# Supports both Node and Hub architecture
+
+server:
+  # Port for Grid Hub to listen on
+  port: 4444
+  
+  # Host binding
+  host: "0.0.0.0"
+  
+  # Base path for Grid
+  base-path: "/"
+  
+  # Session timeout (in seconds)
+  session-timeout: 300
+  
+  # Connect timeout
+  connect-timeout: 300
+  
+  # Allowed hosts (security)
+  allowed-hosts:
+    - "localhost"
+    - "127.0.0.1"
+    - "*.example.com"
+
+# Logging configuration
+logging:
+  # Log level: INFO, DEBUG, WARN, ERROR
+  level: INFO
+  log-encoding: UTF-8
+  suppress-logs:
+    - "io.netty"
+    - "org.asynchttpclient"
+
+# Event bus configuration (for hub-node communication)
+events:
+  publish: "tcp://*:4442"
+  subscribe: "tcp://*:4443"
+  log-events: false
+
+# Distributor configuration
+distributor:
+  # Node check interval (milliseconds)
+  node-check-interval: 5000
+  
+  # Node drain timeout
+  drain-timeout: 30000
+  
+  # Node max sessions
+  node-max-sessions: 3
+  
+  # Node session timeout
+  node-session-timeout: 300
+
+# Sessions configuration
+sessions:
+  # Maximum active sessions
+  max-active-sessions: 10
+  
+  # Session timeout
+  timeout: 300
+  
+  # Session request timeout
+  request-timeout: 300
+
+# Nodes configuration (uncomment to configure specific nodes)
+# nodes:
+#   - host: "localhost"
+#     port: 5555
+#     browsers:
+#       - browserName: "chrome"
+#         version: "latest"
+#         max-instances: 3
+#       - browserName: "firefox"
+#         version: "latest"
+#         max-instances: 2
+#       - browserName: "edge"
+#         version: "latest"
+#         max-instances: 1
+
+# Security configuration
+security:
+  # Enable basic authentication
+  allow-cors: true
+  
+  # Allowed origins
+  allowed-origins:
+    - "http://localhost"
+    - "http://localhost:4444"
+    - "http://127.0.0.1"
+    - "http://127.0.0.1:4444"
+
+# Usage:
+# 1. Save this file as grid.yml or selenium-grid.yaml
+# 2. Start Grid Hub: java -jar selenium-server-*.jar hub --config grid.yml
+# 3. Start Grid Nodes: java -jar selenium-server-*.jar node --config node-config.yml
+# 4. Access Grid UI: http://localhost:4444
+# 5. Configure WebDriver: new RemoteWebDriver(new URL("http://localhost:4444"), capabilities)

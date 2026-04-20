@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke Test Suite - Contains critical/high priority tests for quick validation -->
+<suite name="Smoke Test Suite" parallel="tests" thread-count="2" verbose="2">
+    
+    <!-- Configure listeners for reporting and test execution -->
+    <listeners>
+        <listener class-name="com.framework.listeners.TestListener"></listener>
+        <listener class-name="com.framework.listeners.ExtentReportListener"></listener>
+    </listeners>
+    
+    <!-- Define test parameters -->
+    <parameter name="browser" value="chrome"></parameter>
+    <parameter name="environment" value="QA"></parameter>
+    
+    <!-- Smoke Test Group -->
+    <test name="Smoke - Login and Search Tests" preserve-order="true">
+        <groups>
+            <run>
+                <include name="smoke"></include>
+            </run>
+        </groups>
+        <!-- Test classes for smoke testing -->
+        <classes>
+            <class name="com.tests.ui.HomePageTest"></class>
+            <class name="com.tests.ui.SearchTest"></class>
+        </classes>
+    </test>
+    
+</suite>

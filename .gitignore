@@ -1,0 +1,84 @@
+# Git Ignore Rules for Amazon Automation Testing Framework
+# This file tells Git which files and folders to ignore
+
+# ===== IDE Generated Files =====
+# Eclipse IDE
+.classpath
+.project
+.settings/
+*.launch
+*.swp
+*.swo
+*~
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# ===== Build Output =====
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+release.properties
+.flattened-pom.xml
+
+# Gradle
+build/
+.gradle/
+
+# ===== Test Reports =====
+test-output/
+reports/
+allure-report/
+*.html
+
+# ===== Logs =====
+logs/
+*.log
+
+# ===== Screenshots =====
+screenshots/
+reports/screenshots/
+
+# ===== OS Files =====
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# ===== Dependencies =====
+/lib/
+node_modules/
+
+# ===== Sensitive Files =====
+*.properties
+!config/global.properties
+.env
+credentials.json
+
+# ===== Temporary Files =====
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# ===== Database Files =====
+*.db
+*.sqlite
+
+# ===== General =====
+.coverage
+.hypothesis
+.pytest_cache

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- API Response XML Schema -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+    
+    <!-- Product element definition -->
+    <xs:element name="product">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:integer"/>
+                <xs:element name="name" type="xs:string"/>
+                <xs:element name="price" type="xs:decimal"/>
+                <xs:element name="category" type="xs:string"/>
+                <xs:element name="inStock" type="xs:boolean"/>
+                <xs:element name="description" type="xs:string" minOccurs="0"/>
+                <xs:element name="rating" type="xs:decimal" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Products collection element definition -->
+    <xs:element name="products">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="product" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+</xs:schema>

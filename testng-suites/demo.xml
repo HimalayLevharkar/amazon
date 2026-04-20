@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Demo Test Suite - Simple test execution to verify framework setup -->
+<suite name="Demo Test Suite" verbose="2">
+    
+    <!-- Configure listeners for reporting and test execution -->
+    <listeners>
+        <listener class-name="com.framework.listeners.TestListener"></listener>
+        <listener class-name="com.framework.listeners.ExtentReportListener"></listener>
+    </listeners>
+    
+    <!-- Define test parameters -->
+    <parameter name="browser" value="chrome"></parameter>
+    <parameter name="environment" value="QA"></parameter>
+    
+    <!-- Demo Test - Single method test -->
+    <test name="Demo Test - Home Page" preserve-order="true">
+        <!-- Test classes for demo testing -->
+        <classes>
+            <class name="com.tests.ui.HomePageTest">
+                <methods>
+                    <!-- Only run the first test method -->
+                    <include name="verifyHomePageLoads"></include>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    
+</suite>
